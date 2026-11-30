@@ -7,7 +7,7 @@ namespace Patterns.Creational.Factory
         public void Attack()
         {
             Debug.Log("Enemy Type 3 attacks");
-            ProjectileFactory.Instance.CreatePPattern(PPatternType.PPattern1, transform.position, -90f);
+            ProjectileFactory.Instance.CreatePPattern(PPatternType.CircleBurst, transform.position, -90f);
         }
 
         public void Die() => Destroy(gameObject);

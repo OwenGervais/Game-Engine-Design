@@ -1287,7 +1287,7 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 0.25
+  m_Radius: 0.33
 --- !u!1 &1027758445
 GameObject:
   m_ObjectHideFlags: 0
@@ -1368,8 +1368,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1cdf30d70d221794a8f1b3045817c9d7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Patterns.Creational.Factory.ProjectileFactory
-  _pPatternType1: {fileID: 1413408193304229796, guid: a1424eea5d3e4064ea0015876a85c8d3, type: 3}
-  _pPatternType2: {fileID: 0}
+  _burstx3: {fileID: 1413408193304229796, guid: a1424eea5d3e4064ea0015876a85c8d3, type: 3}
+  _circleBurst: {fileID: 5734590981710328651, guid: 6732c54b0a0ce0743805d00d57d81849, type: 3}
   _bulletPrefab: {fileID: 7123016212375346087, guid: a2ffad1e2a2e2024ea43bbf391e8d4ad, type: 3}
   _bulletPoolSize: 200
 --- !u!1 &1043195805
@@ -1931,7 +1931,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
   rb: {fileID: 1590387851}
-  speed: 1.5
+  speed: 5
   graze: {fileID: 989720932}
   grazeScore: 15
 --- !u!1 &1640983554
@@ -2992,7 +2992,7 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 4
+  m_HorizontalAlignment: 2
   m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0

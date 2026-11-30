@@ -2,23 +2,42 @@ using UnityEngine;
 
 namespace Patterns.Creational.Factory
 {
-    public class PPatternType1 : MonoBehaviour, IPPattern
+    public class Burstx3 : MonoBehaviour, IPPattern
     {
         [SerializeField] private float[] _fanSpeeds = { 3f, 6f, 10f };
         [SerializeField] private int _projectilesPerFan = 3;
         [SerializeField] private float _fanArcDegrees = 30f;
-        [SerializeField] private float _projectileLifetime = 3f;
+        [SerializeField] private float _projectileLifetime = 8f;
+
+        [SerializeField] private Transform _target;
+
+        private void Awake()
+        {
+            if (_target == null)
+            {
+                GameObject player = GameObject.FindWithTag("Player");
+                if (player != null) _target = player.transform;
+            }
+        }
 
         public void Fire(float baseAngleDegrees)
         {
             Vector2 origin = transform.position;
+
+
+            float aimAngle = baseAngleDegrees;
+            if (_target != null)
+            {
+                Vector2 toTarget = (Vector2)_target.position - origin;
+                aimAngle = Mathf.Atan2(toTarget.y, toTarget.x) * Mathf.Rad2Deg;
+            }
 
             for (int fan = 0; fan < _fanSpeeds.Length; fan++)
             {
                 for (int i = 0; i < _projectilesPerFan; i++)
                 {
                     float t = _projectilesPerFan == 1 ? 0.5f : i / (float)(_projectilesPerFan - 1);
-                    float angle = baseAngleDegrees - _fanArcDegrees / 2f + t * _fanArcDegrees;
+                    float angle = aimAngle - _fanArcDegrees / 2f + t * _fanArcDegrees;
 
                     Projectile p = ObjectPooler.DequeueObject<Projectile>("Bullet");
                     p.transform.SetPositionAndRotation(origin, Quaternion.Euler(0f, 0f, angle));

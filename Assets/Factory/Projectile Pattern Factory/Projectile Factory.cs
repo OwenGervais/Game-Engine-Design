@@ -4,16 +4,16 @@ namespace Patterns.Creational.Factory
 {
     public enum PPatternType
     {
-        PPattern1,
-        PPattern2
+        Burstx3,
+        CircleBurst
     }
 
     public class ProjectileFactory : MonoBehaviour
     {
         public static ProjectileFactory Instance { get; private set; }
 
-        [SerializeField] private GameObject _pPatternType1;
-        [SerializeField] private GameObject _pPatternType2;
+        [SerializeField] private GameObject _burstx3;
+        [SerializeField] private GameObject _circleBurst;
 
         [SerializeField] private Projectile _bulletPrefab;
         [SerializeField] private int _bulletPoolSize = 100;
@@ -30,8 +30,8 @@ namespace Patterns.Creational.Factory
         {
             GameObject prefab = type switch
             {
-                PPatternType.PPattern1 => _pPatternType1,
-                PPatternType.PPattern2 => _pPatternType2,
+                PPatternType.Burstx3 => _burstx3,
+                PPatternType.CircleBurst => _circleBurst,
                 _ => throw new System.ArgumentException($"Unknown type: {type}")
             };
 
