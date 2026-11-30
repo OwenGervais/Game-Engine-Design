@@ -1,12 +1,15 @@
+using System;
 using UnityEngine;
 
 public class Graze : MonoBehaviour
 {
-    void OnTriggerStay2D(Collider2D other)
+    public event Action<Graze> Grazed;
+
+    void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Enemy Projectile"))
         {
-            ScoreManager.Instance.AddScore(1);
+            Grazed?.Invoke(this);
         }
     }
 }

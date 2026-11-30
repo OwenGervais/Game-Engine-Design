@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -20,6 +21,9 @@ namespace Patterns.Creational.Factory.Usage
         [SerializeField] private int phaseTwoDuration = 60;
 
         [SerializeField] private GameObject winText;
+        private TextMeshPro grazeText;
+        [SerializeField] private Graze graze;
+        private int grazeCount = 0;
 
         private int phaseTimer = 0;
         private int currentPhaseDuration = 60;
@@ -35,13 +39,15 @@ namespace Patterns.Creational.Factory.Usage
 
         void Awake()
         {
+            graze.Grazed += OnNotify;
+
             enemy3 = factory.CreateEnemy(EnemyType.Enemy3, new Vector3(0, 8, 0));
 
             if (playable)
             {
                 enemy1 = factory.CreateEnemy(EnemyType.Enemy1, new Vector3(0, 8, 0));
-                enemy2 = factory.CreateEnemy(EnemyType.Enemy2, new Vector3(0, 8, 0)); 
-                
+                enemy2 = factory.CreateEnemy(EnemyType.Enemy2, new Vector3(0, 8, 0));
+
                 PhaseChange(GameState.PhaseOne);
             }
         }
@@ -64,7 +70,7 @@ namespace Patterns.Creational.Factory.Usage
                 if (currentPhase == 0)
                 {
                     PhaseChange(GameState.PhaseTwo);
-                    
+
                 }
                 else
                 {
@@ -106,12 +112,21 @@ namespace Patterns.Creational.Factory.Usage
         void SceneAndScoreReset()
         {
             ScoreManager.Instance.ResetScore();
+            grazeCount = 0;
             Restart();
         }
 
         public void PhaseEnd()
         {
             //Wipe the play area of projectiles.
+        }
+
+        protected void OnNotify(Graze grazed)
+        {
+            grazeCount++;
+
+            if (grazeText != null) grazeText.SetText("Graze: " + "{0:000}", grazeCount);
+            else grazeText = GameObject.Find("Graze Text")?.GetComponent<TextMeshPro>();
         }
     }
 }

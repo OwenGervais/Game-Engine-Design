@@ -7,6 +7,9 @@ public class Player : MonoBehaviour
 
     [SerializeField] private float speed = 1.5f;
 
+    [SerializeField] private Graze graze;
+    [SerializeField] private int grazeScore = 15;
+
     /*Singular Frame of input
     private struct Frame
     {
@@ -34,7 +37,8 @@ public class Player : MonoBehaviour
         QualitySettings.vSyncCount = 0;
         Time.captureFramerate = 60;
         Application.targetFrameRate = 60;
-        
+
+        graze.Grazed += OnNotify;
 
         rb = GetComponent<Rigidbody2D>();
 
@@ -95,5 +99,10 @@ public class Player : MonoBehaviour
     public void SetFocus(bool focused)
     {
         this.focused = focused;
+    }
+
+    public void OnNotify(Graze grazed)
+    {
+        ScoreManager.Instance.AddScore(grazeScore);
     }
 }
