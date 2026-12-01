@@ -44,11 +44,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 30a5182dd9bcf9040b218aae98cc6317, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Patterns.Creational.Factory.PPatternType1
-  _projectilePrefab: {fileID: 7123016212375346087, guid: a2ffad1e2a2e2024ea43bbf391e8d4ad, type: 3}
   _fanSpeeds:
   - 3
-  - 6
-  - 10
+  - 3.5
+  - 4
   _projectilesPerFan: 3
   _fanArcDegrees: 30
-  _projectileLifetime: 20
+  _projectileLifetime: 15
+  prefab: {fileID: 7123016212375346087, guid: a2ffad1e2a2e2024ea43bbf391e8d4ad, type: 3}
+  _target: {fileID: 0}

@@ -26,7 +26,7 @@ namespace Patterns.Creational.Factory
                 ObjectPooler.SetupPool(_bulletPrefab, _bulletPoolSize, "Bullet");
         }
 
-        public IPPattern CreatePPattern(PPatternType type, Vector3 position, float baseAngleDegrees = 0f)
+        public IPPattern CreatePPattern(PPatternType type, Vector3 position)
         {
             GameObject prefab = type switch
             {
@@ -37,7 +37,7 @@ namespace Patterns.Creational.Factory
 
             var instance = Instantiate(prefab, position, Quaternion.identity);
             var pattern = instance.GetComponent<IPPattern>();
-            pattern.Fire(baseAngleDegrees);
+            pattern.Fire();
             return pattern;
         }
     }

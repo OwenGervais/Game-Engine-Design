@@ -36,17 +36,19 @@ namespace Patterns.Creational.Factory.Usage
         private IEnemy enemy1;
         private IEnemy enemy2;
         private IEnemy enemy3;
+        private IEnemy enemy4;
+        private IEnemy enemy5;
 
         void Awake()
         {
             graze.Grazed += OnNotify;
 
-            enemy3 = factory.CreateEnemy(EnemyType.Enemy3, new Vector3(0, 8, 0));
+            //enemy3 = factory.CreateEnemy(EnemyType.Enemy3, new Vector3(5, 8, 0));
 
             if (playable)
             {
-                enemy1 = factory.CreateEnemy(EnemyType.Enemy1, new Vector3(0, 8, 0));
-                enemy2 = factory.CreateEnemy(EnemyType.Enemy2, new Vector3(0, 8, 0));
+                /*enemy1 = factory.CreateEnemy(EnemyType.Enemy1, new Vector3(0, 8, 0));
+                enemy2 = factory.CreateEnemy(EnemyType.Enemy2, new Vector3(0, 8, 0));*/
 
                 PhaseChange(GameState.PhaseOne);
             }
@@ -92,14 +94,25 @@ namespace Patterns.Creational.Factory.Usage
             switch (gameState)
             {
                 case GameState.PhaseOne:
-
+                    enemy1 = factory.CreateEnemy(EnemyType.Enemy3, new Vector3(-1f, 8, 0));
+                    enemy2 = factory.CreateEnemy(EnemyType.Enemy3, new Vector3(-.5f, 8, 0));
+                    enemy3 = factory.CreateEnemy(EnemyType.Enemy3, new Vector3(0, 8, 0));
+                    enemy4 = factory.CreateEnemy(EnemyType.Enemy3, new Vector3(.5f, 8, 0));
+                    enemy5 = factory.CreateEnemy(EnemyType.Enemy3, new Vector3(1f, 8, 0));
                     enemy1.Attack();
+                    enemy2.Attack();
+                    enemy3.Attack();
+                    enemy4.Attack();
+                    enemy5.Attack();
                     phaseTimer = 0;
                     currentPhaseDuration = phaseOneDuration;
                     break;
                 case GameState.PhaseTwo:
                     enemy1.Die();
-                    enemy2.Attack();
+                    enemy2.Die();
+                    enemy3.Die();
+                    enemy4.Die();
+                    enemy5.Die();
                     phaseTimer = 0;
                     currentPhaseDuration = phaseTwoDuration;
                     currentPhase = 1;
@@ -128,5 +141,7 @@ namespace Patterns.Creational.Factory.Usage
             if (grazeText != null) grazeText.SetText("Graze: " + "{0:000}", grazeCount);
             else grazeText = GameObject.Find("Graze Text")?.GetComponent<TextMeshPro>();
         }
+
+        
     }
 }
