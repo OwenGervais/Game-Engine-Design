@@ -262,7 +262,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHitbox
   loseText: {fileID: 1330051213}
-  invincible: 1
+  invincible: 0
 --- !u!1001 &55555082
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1336,8 +1336,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameController
   bulletPrefab: {fileID: 7123016212375346087, guid: a2ffad1e2a2e2024ea43bbf391e8d4ad, type: 3}
   playable: 1
-  phaseOneDuration: 60
-  phaseTwoDuration: 10
+  phaseOneDuration: 10
+  phaseTwoDuration: 25
   winText: {fileID: 1852226409}
   graze: {fileID: 989720932}
   factory: {fileID: 1027758449}
@@ -1356,6 +1356,7 @@ MonoBehaviour:
   _enemyType1: {fileID: 1660031449651672852, guid: 7e75ff77a7385a24099805844b5224ce, type: 3}
   _enemyType2: {fileID: 2986168801062476574, guid: bbb60938f104ac343b947c95e2f098cb, type: 3}
   _enemyType3: {fileID: 4238090332205431171, guid: 13ae23143f5660843855c308d54f1625, type: 3}
+  _enemyType4: {fileID: 4238090332205431171, guid: 538a93978e194334c8375fcfbef2c391, type: 3}
 --- !u!114 &1027758450
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1703,7 +1704,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -2
   m_MaskInteraction: 0
   m_Sprite: {fileID: 3930140210352749927, guid: e189213e983318141b7c75ea0a4c4151, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}

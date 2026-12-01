@@ -35,7 +35,7 @@ public class Player : MonoBehaviour
     {
         //For ideal smooth movement I lock the frame rate at 60 frames per second.
         QualitySettings.vSyncCount = 0;
-        Time.captureFramerate = 60;
+        //Time.captureFramerate = 60;
         Application.targetFrameRate = 60;
 
         graze.Grazed += OnNotify;

@@ -1,3 +1,4 @@
+using Patterns.Creational.Factory.Usage;
 using UnityEngine;
 
 public abstract class Projectile : MonoBehaviour
@@ -7,6 +8,8 @@ public abstract class Projectile : MonoBehaviour
 
     private Vector2 spawnPoint;
     private float elapsedTime;
+
+    private GameManager gameManager;
 
     public float Lifetime
     {

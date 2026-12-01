@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -22,6 +23,7 @@ namespace Patterns.Creational.Factory.Usage
 
         [SerializeField] private GameObject winText;
         private TextMeshPro grazeText;
+        public event Action<GameManager> Clear;
         [SerializeField] private Graze graze;
         private int grazeCount = 0;
 
@@ -38,6 +40,9 @@ namespace Patterns.Creational.Factory.Usage
         private IEnemy enemy3;
         private IEnemy enemy4;
         private IEnemy enemy5;
+        private IEnemy enemy6;
+        private IEnemy enemy7;
+        private IEnemy enemy8;
 
         void Awake()
         {
@@ -79,7 +84,10 @@ namespace Patterns.Creational.Factory.Usage
                     if (!complete)
                     {
                         complete = true;
-                        enemy2.Die();
+                        PhaseEnd();
+                        enemy6.Die();
+                        enemy7.Die();
+                        enemy8.Die();
                         winText.SetActive(true);
                     }
                 }
@@ -108,11 +116,18 @@ namespace Patterns.Creational.Factory.Usage
                     currentPhaseDuration = phaseOneDuration;
                     break;
                 case GameState.PhaseTwo:
+                    PhaseEnd();
                     enemy1.Die();
                     enemy2.Die();
                     enemy3.Die();
                     enemy4.Die();
                     enemy5.Die();
+                    enemy6 = factory.CreateEnemy(EnemyType.Enemy4, new Vector3(-2f, 7.5f, 0));
+                    enemy7 = factory.CreateEnemy(EnemyType.Enemy4, new Vector3(3f, 7f, 0));
+                    enemy8 = factory.CreateEnemy(EnemyType.Enemy4, new Vector3(0f, 9.5f, 0));
+                    enemy6.Attack();
+                    enemy7.Attack();
+                    enemy8.Attack();
                     phaseTimer = 0;
                     currentPhaseDuration = phaseTwoDuration;
                     currentPhase = 1;
@@ -131,7 +146,11 @@ namespace Patterns.Creational.Factory.Usage
 
         public void PhaseEnd()
         {
-            //Wipe the play area of projectiles.
+            var projectiles = FindObjectsByType<Projectile>();
+            foreach (var projectile in projectiles)
+            {
+                ObjectPooler.EnqueueObject(projectile, "Bullet");
+            }
         }
 
         protected void OnNotify(Graze grazed)

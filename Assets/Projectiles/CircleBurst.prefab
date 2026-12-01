@@ -44,7 +44,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7cc93268259d4df48b9d55f25ba54c27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Patterns.Creational.Factory.CircleBurst
-  _projectilesPerBurst: 36
+  _projectilesPerBurst: 72
   _projectileLifetime: 8
-  _projectileSpeed: 5
+  _projectileSpeed: 1.5
   _target: {fileID: 0}
+  _doTargetPlayer: 1
