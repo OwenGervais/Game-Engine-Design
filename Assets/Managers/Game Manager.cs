@@ -22,6 +22,8 @@ namespace Patterns.Creational.Factory.Usage
         [SerializeField] private int phaseTwoDuration = 60;
 
         [SerializeField] private GameObject winText;
+
+        private Player playerScript;
         private TextMeshPro grazeText;
         public event Action<GameManager> Clear;
         [SerializeField] private Graze graze;
@@ -46,6 +48,8 @@ namespace Patterns.Creational.Factory.Usage
 
         void Awake()
         {
+            playerScript = FindAnyObjectByType<Player>();
+
             graze.Grazed += OnNotify;
 
             //enemy3 = factory.CreateEnemy(EnemyType.Enemy3, new Vector3(5, 8, 0));
@@ -68,7 +72,7 @@ namespace Patterns.Creational.Factory.Usage
 
             if (Input.GetKeyDown(KeyCode.R)) Restart();
 
-            if (Input.GetKeyDown(KeyCode.T)) SceneAndScoreReset();
+            if (Input.GetKeyDown(KeyCode.T)) ClearAndRestart();
 
             phaseTimer++;
 
@@ -135,12 +139,16 @@ namespace Patterns.Creational.Factory.Usage
             }
         }
 
-        void Restart() { SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex); }
-
-        void SceneAndScoreReset()
+        void Restart() 
         {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
             ScoreManager.Instance.ResetScore();
             grazeCount = 0;
+        }
+
+        void ClearAndRestart()
+        {
+            playerScript.ClearCommandList();
             Restart();
         }
 

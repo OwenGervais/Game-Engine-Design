@@ -105,4 +105,11 @@ public class Player : MonoBehaviour
     {
         ScoreManager.Instance.AddScore(grazeScore);
     }
+
+    public void ClearCommandList()
+    {
+        run.Clear();
+        replayLength = 0;
+        currentFrame = 0;
+    }
 }
